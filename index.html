@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Beatmaker Pro - Qo'llanma bilan!</title>
+    <style>
+        :root {
+            --bg-color: #06060c;
+            --panel-bg: rgba(15, 15, 30, 0.95);
+            --neon-cyan: #00f2fe;
+            --neon-pink: #ff007f;
+            --neon-purple: #b92ffc;
+            --neon-green: #39ff14;
+            --neon-yellow: #ffd000;
+            --neon-orange: #ff6700;
+            --text-color: #e2e2ec;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px;
+        }
+
+        .daw-container {
+            width: 100%;
+            max-width: 950px;
+            background: var(--panel-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        .audio-unlocker {
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Qo'llanma tugmasi */
+        .info-btn {
+            background: linear-gradient(135deg, #2c2c54, #474787);
+            color: #fff;
+            border: 1px solid var(--neon-cyan);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+            transition: 0.3s;
+        }
+
+        .info-btn:hover {
+            box-shadow: 0 0 15px var(--neon-cyan);
+            transform: scale(1.05);
+        }
+
+        .visualizer-container {
+            width: 100%;
+            height: 80px;
+            background: #000;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        #visualizerCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .panel-block {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .panel-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8c8caf;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .slider-group {
+            margin-bottom: 10px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #b0b0cf;
+            margin-bottom: 4px;
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn {
+            background: #1c1c38;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background: #25254a;
+        }
+
+        #playBtn {
+            background: linear-gradient(135deg, var(--neon-cyan), #0072ff);
+            color: #000;
+            border: none;
+        }
+
+        #playBtn.playing {
+            background: linear-gradient(135deg, var(--neon-pink), #ff5e62);
+            color: #fff;
+        }
+
+        /* Ish stoli / Setka */
+        .matrix-scroll-wrapper {
+            overflow-x: auto;
+            width: 100%;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .matrix-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            min-width: 750px;
+        }
+
+        .matrix-row {
+            display: grid;
+            grid-template-columns: 120px repeat(16, 1fr);
+            gap: 6px;
+            align-items: center;
+        }
+
+        .track-title {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .matrix-row:nth-child(1) .track-title { color: var(--neon-pink); }
+        .matrix-row:nth-child(2) .track-title { color: var(--neon-cyan); }
+        .matrix-row:nth-child(3) .track-title { color: var(--neon-yellow); }
+        .matrix-row:nth-child(4) .track-title { color: var(--neon-green); }
+        .matrix-row:nth-child(5) .track-title { color: var(--neon-purple); }
+        .matrix-row:nth-child(6) .track-title { color: var(--neon-orange); }
+
+        .pad {
+            aspect-ratio: 1.1;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .pad.step-active::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 2px solid #fff;
+            border-radius: 6px;
+            pointer-events: none;
+        }
+
+        .matrix-row:nth-child(1) .pad.active { background: var(--neon-pink); box-shadow: 0 0 8px var(--neon-pink); }
+        .matrix-row:nth-child(2) .pad.active { background: var(--neon-cyan); box-shadow: 0 0 8px var(--neon-cyan); }
+        .matrix-row:nth-child(3) .pad.active { background: var(--neon-yellow); box-shadow: 0 0 8px var(--neon-yellow); }
+        .matrix-row:nth-child(4) .pad.active { background: var(--neon-green); box-shadow: 0 0 8px var(--neon-green); }
+        .matrix-row:nth-child(5) .pad.active { background: var(--neon-purple); box-shadow: 0 0 8px var(--neon-purple); }
+        .matrix-row:nth-child(6) .pad.active { background: var(--neon-orange); box-shadow: 0 0 8px var(--neon-orange); }
+
+        /* Kodlar bo'limi */
+        .collab-section {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .collab-inputs {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .code-input {
+            flex: 1;
+            background: #0b0b18;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--neon-cyan);
+            padding: 10px;
+            font-family: monospace;
+            font-size: 11px;
+            outline: none;
+        }
+
+        .preset-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .preset-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #a0a0cf;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .preset-btn:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        /* MODAL (QO'LLANMA OYNASI) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #0f0f22;
+            border: 2px solid var(--neon-cyan);
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 25px;
+            box-shadow: 0 0 30px var(--neon-cyan);
+            color: #e2e2ec;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--neon-cyan);
+        }
+
+        .close-btn {
+            font-size: 28px;
+            color: #8c8caf;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: var(--neon-pink);
+        }
+
+        .instruction-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .prompt-area {
+            background: #05050f;
+            border: 1px dashed var(--neon-green);
+            color: var(--neon-green);
+            padding: 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 11px;
+            margin-top: 10px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            user-select: text;
+        }
+
+        .copy-btn {
+            background: var(--neon-green);
+            color: #000;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 11px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="daw-container">
+        <div id="unlockBtn" class="audio-unlocker">
+            📢 TIZIMNI ISHGA TUSHIRISH (Ovoz eshitilishi uchun 1 marta bosing)
+        </div>
+
+        <header>
+            <div>
+                <h1>Retro Beatmaker Pro</h1>
+                <p style="font-size: 10px; color: #77d;">AI Musiqa Hamkorligi va Sintezatori</p>
+            </div>
+            <button id="guideBtn" class="info-btn">❓ QO'LLANMA</button>
+        </header>
+
+        <div class="visualizer-container">
+            <canvas id="visualizerCanvas"></canvas>
+        </div>
+
+        <div class="dashboard">
+            <div class="panel-block">
+                <div class="panel-title">Boshqaruv</div>
+                <div class="btn-grid">
+                    <button id="playBtn" class="btn">Chalinmoqda</button>
+                    <button id="clearBtn" class="btn">Tozalash</button>
+                    <button id="randomBtn" class="btn">Random</button>
+                </div>
+            </div>
+
+            <div class="panel-block">
+                <div class="panel-title">Sozlamalar</div>
+                <div class="slider-group">
+                    <div class="slider-label"><span>BPM (Tezlik)</span><span id="bpmVal">120</span></div>
+                    <input type="range" id="bpm" min="60" max="180" value="120">
+                </div>
+            </div>
+        </div>
+
+        <div class="matrix-scroll-wrapper">
+            <div class="matrix-grid" id="grid">
+                </div>
+        </div>
+
+        <div class="collab-section">
+            <div class="panel-title" style="margin-bottom: 5px;">Musiqa kodi va Tayyor taronalar</div>
+            <div class="collab-inputs">
+                <input type="text" id="beatCodeInput" class="code-input" placeholder="Musiqa kodini shu yerga joylang...">
+                <button id="importBtn" class="btn" style="background: #203520; color: #39ff14; min-width: 100px;">Kodni Yuklash</button>
+            </div>
+
+            <div class="preset-container">
+                <button class="preset-btn" id="preset1">Gemini Retro Wave 🌌</button>
+                <button class="preset-btn" id="preset2">Cyberpunk Techno 🏍️</button>
+                <button class="preset-btn" id="preset3">8-Bit Hip-Hop Beat 🎧</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="guideModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">🎵 Beatmaker Pro Yo'riqnomasi</div>
+                <span class="close-btn" id="closeModal">&times;</span>
+            </div>
+            
+            <div class="instruction-box">
+                <p><strong>Salom, bo'lajak musiqachi! 🎧</strong></p><br>
+                <p>Ushbu dastur orqali siz o'zingiz yoki sun'iy intellekt (AI) yordamida ajoyib 8-bitli musiqalar yarata olasiz.</p><br>
+                <p><strong>Nima qilish kerak?</strong></p>
+                <p>1. Quyida keltirilgan <strong>tayyor yo'riqnoma kodini</strong> nusxalab oling.</p>
+                <p>2. Uni o'zingiz muloqot qilayotgan sun'iy intellektga (masalan, Gemini yoki ChatGPT) yuboring.</p>
+                <p>3. AI sizga tayyor kod chiqarib beradi. O'sha kodni nusxalab, dasturdagi <strong>"Musiqa kodini shu yerga joylang..."</strong> degan joyga qo'ying va <strong>"Kodni Yuklash"</strong> tugmasini bosing!</p>
+            </div>
+
+            <div class="panel-title" style="color: var(--neon-green);">AI UCHUN MAXSUS KO'RSATMA (PROMPT):</div>
+            <div class="instruction-box" style="border-color: var(--neon-green);">
+                <p>Quyidagi matnni nusxalab, sun'iy intellektga yuboring:</p>
+                <div class="prompt-area" id="promptText">Menda 8-bitli sintezator dasturi bor. U "BPM|KICK|SNARE|HAT|TOM|BASS|SYNTH" formatidagi kodlar orqali ishlaydi. 
+Har bir cholg'u 16 ta qadamdan iborat (belgilar: x - tovush bor, . - sukut). 
+Misol uchun: "120|x...x...x...x...|....x.......x...|x.x.x.x.x.x.x.x.|.......x..x.....|x.x...x.x.x...x.|x..x..x.x..x..x."
+
+Sizdan iltimos, menga [XOHLAGAN JANRINGIZNI YOZING, masalan: chiroyli sokin lofi-beat] uslubida mutlaqo yangi va o'ziga xos kuy kodini yaratib bering. Faqat bitta qatorda to'g'ridan-to'g'ri kodni o'zini taqdim eting, ortiqcha gaplarsiz!</div>
+                <button class="copy-btn" id="copyPromptBtn">Ko'rsatmani nusxalash</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const trackNames = ['KICK DRUM', 'SNARE', 'HI-HAT', 'CHIP TOM', 'ACID BASS', 'LEAD SYNTH'];
+        const totalSteps = 16;
+        let isPlaying = false;
+        let currentStep = 0;
+        let bpm = 120;
+        let intervalId = null;
+        let gridState = Array(6).fill(null).map(() => Array(totalSteps).fill(false));
+
+        const presets = {
+            preset1: "120|x...x...x...x...|....x.......x...|x.x.x.x.x.x.x.x.|.......x..x.....|x.x...x.x.x...x.|x..x..x.x..x..x.",
+            preset2: "140|x...x...x...x...|....x.......x...|x.x.x.x.x.x.x.x.|..x...x...x...x.|x.x.x.x.x.x.x.x.|x...x...x...x...",
+            preset3: "90|x.......x.......|....x.......x...|x.x.x.x.x.x.x.x.|................|x..x.x..x..x.x..|..x.x.x..x.x.x.."
+        };
+
+        let audioCtx = null;
+        let noiseBuffer = null;
+        let mainGain = null;
+        let analyser = null;
+
+        function initAudio() {
+            if (audioCtx) {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                return;
+            }
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass();
+            
+            const bufferSize = audioCtx.sampleRate * 2;
+            noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const output = noiseBuffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                output[i] = Math.random() * 2 - 1;
+            }
+
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 64;
+
+            mainGain = audioCtx.createGain();
+            mainGain.gain.setValueAtTime(0.8, audioCtx.currentTime);
+            mainGain.connect(audioCtx.destination);
+            mainGain.connect(analyser);
+
+            startVisualizer();
+            document.getElementById('unlockBtn').style.display = 'none';
+        }
+
+        // --- SYNTHS ---
+        function playKick(time) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(mainGain);
+            osc.frequency.setValueAtTime(150, time);
+            osc.frequency.exponentialRampToValueAtTime(0.01, time + 0.3);
+            gain.gain.setValueAtTime(1.0, time);
+            gain.gain.exponentialRampToValueAtTime(0.01, time + 0.3);
+            osc.start(time); osc.stop(time + 0.3);
+        }
+
+        function playSnare(time) {
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = noiseBuffer;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass'; filter.frequency.value = 1000;
+            const gain = audioCtx.createGain();
+            noise.connect(filter); filter.connect(gain); gain.connect(mainGain);
+            gain.gain.setValueAtTime(0.7, time);
+            gain.gain.exponentialRampToValueAtTime(0.01, time + 0.2);
+            noise.start(time); noise.stop(time + 0.2);
+        }
+
+        function playHiHat(time) {
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = noiseBuffer;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'highpass'; filter.frequency.value = 7000;
+            const gain = audioCtx.createGain();
+            noise.connect(filter); filter.connect(gain); gain.connect(mainGain);
+            gain.gain.setValueAtTime(0.3, time);
+            gain.gain.exponentialRampToValueAtTime(0.01, time + 0.05);
+            noise.start(time); noise.stop(time + 0.05);
+        }
+
+        function playTom(time) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(mainGain);
+            osc.frequency.setValueAtTime(180, time);
+            osc.frequency.exponentialRampToValueAtTime(0.01, time + 0.15);
+            gain.gain.setValueAtTime(0.5, time);
+            gain.gain.exponentialRampToValueAtTime(0.01, time + 0.15);
+            osc.start(time); osc.stop(time + 0.15);
+        }
+
+        function playBass(time, step) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            const scale = [55, 65, 73, 82, 98];
+            osc.frequency.setValueAtTime(scale[step % scale.length], time);
+            osc.connect(gain); gain.connect(mainGain);
+            gain.gain.setValueAtTime(0.3, time);
+            gain.gain.exponentialRampToValueAtTime(0.01, time + 0.2);
+            osc.start(time); osc.stop(time + 0.2);
+        }
+
+        function playSynth(time, step) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'square';
+            const scale = [220, 261, 293, 329, 392, 440];
+            osc.frequency.setValueAtTime(scale[(step * 2) % scale.length], time);
+            osc.connect(gain); gain.connect(mainGain);
+            gain.gain.setValueAtTime(0.2, time);
+            gain.gain.exponentialRampToValueAtTime(0.01, time + 0.15);
+            osc.start(time); osc.stop(time + 0.15);
+        }
+
+        function playInstrument(row, time, step) {
+            if (row === 0) playKick(time);
+            if (row === 1) playSnare(time);
+            if (row === 2) playHiHat(time);
+            if (row === 3) playTom(time);
+            if (row === 4) playBass(time, step);
+            if (row === 5) playSynth(time, step);
+        }
+
+        // --- GRID GENERATION ---
+        const gridContainer = document.getElementById('grid');
+
+        function drawGrid() {
+            gridContainer.innerHTML = '';
+            for (let r = 0; r < 6; r++) {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'matrix-row';
+
+                const titleDiv = document.createElement('div');
+                titleDiv.className = 'track-title';
+                titleDiv.innerText = trackNames[r];
+                rowDiv.appendChild(titleDiv);
+
+                for (let c = 0; c < 16; c++) {
+                    const pad = document.createElement('div');
+                    pad.className = 'pad';
+                    pad.dataset.row = r;
+                    pad.dataset.col = c;
+
+                    if (gridState[r][c]) {
+                        pad.classList.add('active');
+                    }
+
+                    pad.addEventListener('click', () => {
+                        initAudio();
+                        gridState[r][c] = !gridState[r][c];
+                        pad.classList.toggle('active');
+                        if (gridState[r][c]) {
+                            playInstrument(r, audioCtx.currentTime, c);
+                        }
+                        updateCode();
+                    });
+
+                    rowDiv.appendChild(pad);
+                }
+                gridContainer.appendChild(rowDiv);
+            }
+        }
+
+        // --- SEQUENCE LOOP ---
+        function playBeat() {
+            const playheadTime = audioCtx.currentTime;
+
+            for (let r = 0; r < 6; r++) {
+                if (gridState[r][currentStep]) {
+                    playInstrument(r, playheadTime, currentStep);
+                }
+            }
+
+            const pads = document.querySelectorAll('.pad');
+            pads.forEach(pad => {
+                if (parseInt(pad.dataset.col) === currentStep) {
+                    pad.classList.add('step-active');
+                } else {
+                    pad.classList.remove('step-active');
+                }
+            });
+
+            currentStep = (currentStep + 1) % totalSteps;
+        }
+
+        // --- VISUALIZER ---
+        function startVisualizer() {
+            const canvas = document.getElementById('visualizerCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+
+            const bufferLength = analyser.frequencyBinCount;
+            const dataArray = new Uint8Array(bufferLength);
+
+            function draw() {
+                requestAnimationFrame(draw);
+                analyser.getByteFrequencyData(dataArray);
+
+                ctx.fillStyle = 'rgba(6, 6, 12, 0.3)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                const barWidth = (canvas.width / bufferLength) * 2.0;
+                let x = 0;
+
+                for (let i = 0; i < bufferLength; i++) {
+                    const barHeight = dataArray[i] / 2.0;
+                    const grad = ctx.createLinearGradient(0, canvas.height, 0, 0);
+                    grad.addColorStop(0, '#ff007f');
+                    grad.addColorStop(1, '#00f2fe');
+
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(x, canvas.height - barHeight, barWidth - 1, barHeight);
+                    x += barWidth;
+                }
+            }
+            draw();
+        }
+
+        // --- CODE SYSTEM ---
+        function updateCode() {
+            let parts = [bpm];
+            for (let r = 0; r < 6; r++) {
+                let rStr = '';
+                for (let c = 0; c < 16; c++) {
+                    rStr += gridState[r][c] ? 'x' : '.';
+                }
+                parts.push(rStr);
+            }
+            document.getElementById('beatCodeInput').value = parts.join('|');
+        }
+
+        function loadCode(code) {
+            try {
+                const parts = code.trim().split('|');
+                if (parts.length < 7) {
+                    alert("Kod formati noto'g'ri!");
+                    return;
+                }
+
+                bpm = parseInt(parts[0]);
+                document.getElementById('bpm').value = bpm;
+                document.getElementById('bpmVal').innerText = bpm;
+
+                for (let r = 0; r < 6; r++) {
+                    const rStr = parts[r + 1];
+                    for (let c = 0; c < 16; c++) {
+                        gridState[r][c] = rStr[c] === 'x';
+                    }
+                }
+                drawGrid();
+                updateCode();
+            } catch(e) {
+                alert("Kod yuklashda xatolik!");
+            }
+        }
+
+        // --- MODAL CONTROLS ---
+        const modal = document.getElementById('guideModal');
+        const guideBtn = document.getElementById('guideBtn');
+        const closeModal = document.getElementById('closeModal');
+        const copyPromptBtn = document.getElementById('copyPromptBtn');
+
+        guideBtn.onclick = function() {
+            modal.style.display = "flex";
+        }
+
+        closeModal.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        copyPromptBtn.onclick = function() {
+            const promptText = document.getElementById('promptText').innerText;
+            navigator.clipboard.writeText(promptText).then(() => {
+                copyPromptBtn.innerText = "Nusxalandi! ✓";
+                copyPromptBtn.style.background = "#39ff14";
+                setTimeout(() => {
+                    copyPromptBtn.innerText = "Ko'rsatmani nusxalash";
+                    copyPromptBtn.style.background = "var(--neon-green)";
+                }, 2000);
+            }).catch(err => {
+                alert("Nusxalashda xatolik yuz berdi. Qo'lda nusxalab oling!");
+            });
+        }
+
+        // --- LISTENERS ---
+        document.getElementById('unlockBtn').addEventListener('click', () => {
+            initAudio();
+        });
+
+        const playBtn = document.getElementById('playBtn');
+        playBtn.addEventListener('click', () => {
+            initAudio();
+            if (isPlaying) {
+                clearInterval(intervalId);
+                isPlaying = false;
+                playBtn.innerText = 'CHALINMOQDA';
+                playBtn.classList.remove('playing');
+                document.querySelectorAll('.pad').forEach(p => p.classList.remove('step-active'));
+                currentStep = 0;
+            } else {
+                intervalId = setInterval(playBeat, (60000 / bpm) / 4);
+                isPlaying = true;
+                playBtn.innerText = 'TO\'XTATISH';
+                playBtn.classList.add('playing');
+            }
+        });
+
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            gridState = Array(6).fill(null).map(() => Array(totalSteps).fill(false));
+            drawGrid();
+            updateCode();
+            if (isPlaying) playBtn.click();
+        });
+
+        document.getElementById('randomBtn').addEventListener('click', () => {
+            initAudio();
+            for (let r = 0; r < 6; r++) {
+                for (let c = 0; c < 16; c++) {
+                    gridState[r][c] = Math.random() < 0.25;
+                }
+            }
+            drawGrid();
+            updateCode();
+        });
+
+        document.getElementById('bpm').addEventListener('input', e => {
+            bpm = e.target.value;
+            document.getElementById('bpmVal').innerText = bpm;
+            updateCode();
+            if (isPlaying) {
+                clearInterval(intervalId);
+                intervalId = setInterval(playBeat, (60000 / bpm) / 4);
+            }
+        });
+
+        document.getElementById('importBtn').addEventListener('click', () => {
+            initAudio();
+            const val = document.getElementById('beatCodeInput').value;
+            if (val) loadCode(val);
+        });
+
+        document.getElementById('preset1').addEventListener('click', () => { initAudio(); loadCode(presets.preset1); });
+        document.getElementById('preset2').addEventListener('click', () => { initAudio(); loadCode(presets.preset2); });
+        document.getElementById('preset3').addEventListener('click', () => { initAudio(); loadCode(presets.preset3); });
+
+        drawGrid();
+        updateCode();
+    </script>
+</body>
+</html>
