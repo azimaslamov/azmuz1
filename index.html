@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Retro Beatmaker Pro - Qo'llanma bilan!</title>
+    <title>Retro Beatmaker Pro - Azim Aslamov</title>
     <style>
         :root {
             --bg-color: #06060c;
@@ -14,6 +14,7 @@
             --neon-green: #39ff14;
             --neon-yellow: #ffd000;
             --neon-orange: #ff6700;
+            --neon-red: #ff3333;
             --text-color: #e2e2ec;
         }
 
@@ -77,7 +78,6 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* Qo'llanma tugmasi */
         .info-btn {
             background: linear-gradient(135deg, #2c2c54, #474787);
             color: #fff;
@@ -181,7 +181,23 @@
             color: #fff;
         }
 
-        /* Ish stoli / Setka */
+        #recordBtn {
+            background: linear-gradient(135deg, var(--neon-red), #aa0000);
+            color: white;
+            border: none;
+            grid-column: span 2;
+        }
+
+        #recordBtn.recording {
+            animation: pulse-red 1s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(255, 51, 51, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 51, 51, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 51, 51, 0); }
+        }
+
         .matrix-scroll-wrapper {
             overflow-x: auto;
             width: 100%;
@@ -219,6 +235,7 @@
         .matrix-row:nth-child(4) .track-title { color: var(--neon-green); }
         .matrix-row:nth-child(5) .track-title { color: var(--neon-purple); }
         .matrix-row:nth-child(6) .track-title { color: var(--neon-orange); }
+        .matrix-row:nth-child(7) .track-title { color: var(--neon-red); }
 
         .pad {
             aspect-ratio: 1.1;
@@ -244,8 +261,8 @@
         .matrix-row:nth-child(4) .pad.active { background: var(--neon-green); box-shadow: 0 0 8px var(--neon-green); }
         .matrix-row:nth-child(5) .pad.active { background: var(--neon-purple); box-shadow: 0 0 8px var(--neon-purple); }
         .matrix-row:nth-child(6) .pad.active { background: var(--neon-orange); box-shadow: 0 0 8px var(--neon-orange); }
+        .matrix-row:nth-child(7) .pad.active { background: var(--neon-red); box-shadow: 0 0 8px var(--neon-red); }
 
-        /* Kodlar bo'limi */
         .collab-section {
             background: rgba(255, 255, 255, 0.02);
             border: 1px solid rgba(255, 255, 255, 0.05);
@@ -293,7 +310,6 @@
             color: var(--neon-cyan);
         }
 
-        /* MODAL (QO'LLANMA OYNASI) */
         .modal {
             display: none;
             position: fixed;
@@ -382,6 +398,23 @@
             cursor: pointer;
             margin-top: 8px;
         }
+
+        /* MUALLIF TIZIMI (YANGI FOOTER STYLE) */
+        .daw-footer {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            font-size: 11px;
+            color: #6c6c8f;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .daw-footer span {
+            color: var(--neon-cyan);
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(0, 242, 254, 0.5);
+        }
     </style>
 </head>
 <body>
@@ -410,6 +443,7 @@
                     <button id="playBtn" class="btn">Chalinmoqda</button>
                     <button id="clearBtn" class="btn">Tozalash</button>
                     <button id="randomBtn" class="btn">Random</button>
+                    <button id="recordBtn" class="btn">🎙️ Ovoz Yozish</button>
                 </div>
             </div>
 
@@ -424,7 +458,7 @@
 
         <div class="matrix-scroll-wrapper">
             <div class="matrix-grid" id="grid">
-                </div>
+            </div>
         </div>
 
         <div class="collab-section">
@@ -440,6 +474,10 @@
                 <button class="preset-btn" id="preset3">8-Bit Hip-Hop Beat 🎧</button>
             </div>
         </div>
+
+        <footer class="daw-footer">
+            © 2026 <span>Azim Aslamov</span>. Barcha huquqlar himoyalangan.
+        </footer>
     </div>
 
     <div id="guideModal" class="modal">
@@ -452,18 +490,16 @@
             <div class="instruction-box">
                 <p><strong>Salom, bo'lajak musiqachi! 🎧</strong></p><br>
                 <p>Ushbu dastur orqali siz o'zingiz yoki sun'iy intellekt (AI) yordamida ajoyib 8-bitli musiqalar yarata olasiz.</p><br>
-                <p><strong>Nima qilish kerak?</strong></p>
-                <p>1. Quyida keltirilgan <strong>tayyor yo'riqnoma kodini</strong> nusxalab oling.</p>
-                <p>2. Uni o'zingiz muloqot qilayotgan sun'iy intellektga (masalan, Gemini yoki ChatGPT) yuboring.</p>
-                <p>3. AI sizga tayyor kod chiqarib beradi. O'sha kodni nusxalab, dasturdagi <strong>"Musiqa kodini shu yerga joylang..."</strong> degan joyga qo'ying va <strong>"Kodni Yuklash"</strong> tugmasini bosing!</p>
+                <p><strong>YANGI FUNKSIYA: Ovoz Yozish!</strong></p>
+                <p>Endi siz "Ovoz Yozish" tugmasini bosib, mikrofonga qisqa ovoz yozib olishingiz va uni eng pastdagi "MY VOICE" qatori orqali ritmga qo'shishingiz mumkin!</p>
             </div>
 
             <div class="panel-title" style="color: var(--neon-green);">AI UCHUN MAXSUS KO'RSATMA (PROMPT):</div>
             <div class="instruction-box" style="border-color: var(--neon-green);">
                 <p>Quyidagi matnni nusxalab, sun'iy intellektga yuboring:</p>
-                <div class="prompt-area" id="promptText">Menda 8-bitli sintezator dasturi bor. U "BPM|KICK|SNARE|HAT|TOM|BASS|SYNTH" formatidagi kodlar orqali ishlaydi. 
+                <div class="prompt-area" id="promptText">Menda 8-bitli sintezator dasturi bor. U "BPM|KICK|SNARE|HAT|TOM|BASS|SYNTH|VOICE" formatidagi kodlar orqali ishlaydi. 
 Har bir cholg'u 16 ta qadamdan iborat (belgilar: x - tovush bor, . - sukut). 
-Misol uchun: "120|x...x...x...x...|....x.......x...|x.x.x.x.x.x.x.x.|.......x..x.....|x.x...x.x.x...x.|x..x..x.x..x..x."
+Misol uchun: "120|x...x...x...x...|....x.......x...|x.x.x.x.x.x.x.x.|.......x..x.....|x.x...x.x.x...x.|x..x..x.x..x..x.|................"
 
 Sizdan iltimos, menga [XOHLAGAN JANRINGIZNI YOZING, masalan: chiroyli sokin lofi-beat] uslubida mutlaqo yangi va o'ziga xos kuy kodini yaratib bering. Faqat bitta qatorda to'g'ridan-to'g'ri kodni o'zini taqdim eting, ortiqcha gaplarsiz!</div>
                 <button class="copy-btn" id="copyPromptBtn">Ko'rsatmani nusxalash</button>
@@ -472,24 +508,30 @@ Sizdan iltimos, menga [XOHLAGAN JANRINGIZNI YOZING, masalan: chiroyli sokin lofi
     </div>
 
     <script>
-        const trackNames = ['KICK DRUM', 'SNARE', 'HI-HAT', 'CHIP TOM', 'ACID BASS', 'LEAD SYNTH'];
+        const trackNames = ['KICK DRUM', 'SNARE', 'HI-HAT', 'CHIP TOM', 'ACID BASS', 'LEAD SYNTH', 'MY VOICE 🎙️'];
+        const totalTracks = 7;
         const totalSteps = 16;
         let isPlaying = false;
         let currentStep = 0;
         let bpm = 120;
         let intervalId = null;
-        let gridState = Array(6).fill(null).map(() => Array(totalSteps).fill(false));
+        let gridState = Array(totalTracks).fill(null).map(() => Array(totalSteps).fill(false));
 
         const presets = {
-            preset1: "120|x...x...x...x...|....x.......x...|x.x.x.x.x.x.x.x.|.......x..x.....|x.x...x.x.x...x.|x..x..x.x..x..x.",
-            preset2: "140|x...x...x...x...|....x.......x...|x.x.x.x.x.x.x.x.|..x...x...x...x.|x.x.x.x.x.x.x.x.|x...x...x...x...",
-            preset3: "90|x.......x.......|....x.......x...|x.x.x.x.x.x.x.x.|................|x..x.x..x..x.x..|..x.x.x..x.x.x.."
+            preset1: "120|x...x...x...x...|....x.......x...|x.x.x.x.x.x.x.x.|.......x..x.....|x.x...x.x.x...x.|x..x..x.x..x..x.|................",
+            preset2: "140|x...x...x...x...|....x.......x...|x.x.x.x.x.x.x.x.|..x...x...x...x.|x.x.x.x.x.x.x.x.|x...x...x...x...|................",
+            preset3: "90|x.......x.......|....x.......x...|x.x.x.x.x.x.x.x.|................|x..x.x..x..x.x..|..x.x.x..x.x.x..|................"
         };
 
         let audioCtx = null;
         let noiseBuffer = null;
         let mainGain = null;
         let analyser = null;
+
+        let mediaRecorder;
+        let recordedChunks = [];
+        let myVoiceBuffer = null;
+        let isRecording = false;
 
         function initAudio() {
             if (audioCtx) {
@@ -520,7 +562,7 @@ Sizdan iltimos, menga [XOHLAGAN JANRINGIZNI YOZING, masalan: chiroyli sokin lofi
             document.getElementById('unlockBtn').style.display = 'none';
         }
 
-        // --- SYNTHS ---
+        // --- SYNTHS (KREATIV NOTALAR BILAN YANGILANDI) ---
         function playKick(time) {
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
@@ -567,28 +609,55 @@ Sizdan iltimos, menga [XOHLAGAN JANRINGIZNI YOZING, masalan: chiroyli sokin lofi
             osc.start(time); osc.stop(time + 0.15);
         }
 
+        // BASS NOTALARI AKKORDLAR ASOSIDA DYNAMIC BO'LDI
         function playBass(time, step) {
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.type = 'sawtooth';
-            const scale = [55, 65, 73, 82, 98];
-            osc.frequency.setValueAtTime(scale[step % scale.length], time);
+            
+            // Qadamlar soniga qarab notalar bazasi avtomatik o'zgaradi
+            let baseFreq = 55; // A1 notasi
+            if (step >= 4 && step < 8) baseFreq = 43.65;  // F1
+            if (step >= 8 && step < 12) baseFreq = 65.41; // C2
+            if (step >= 12) baseFreq = 48.99;             // G1
+            
+            osc.frequency.setValueAtTime(baseFreq, time);
             osc.connect(gain); gain.connect(mainGain);
             gain.gain.setValueAtTime(0.3, time);
-            gain.gain.exponentialRampToValueAtTime(0.01, time + 0.2);
-            osc.start(time); osc.stop(time + 0.2);
+            gain.gain.exponentialRampToValueAtTime(0.01, time + 0.25);
+            osc.start(time); osc.stop(time + 0.25);
         }
 
+        // SYNTH NOTALARI RITM BIR XIL BO'LMASLIGI UCHUN MELODIK PENTATONIKAGA O'ZGARTIRILDI
         function playSynth(time, step) {
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.type = 'square';
-            const scale = [220, 261, 293, 329, 392, 440];
-            osc.frequency.setValueAtTime(scale[(step * 2) % scale.length], time);
+            
+            // Chiroyli retro shkala (A minor pentatonic)
+            const notes = [220, 246, 261, 293, 329, 392, 440]; 
+            let noteIndex = (step * 3) % notes.length;
+            let freq = notes[noteIndex];
+            
+            // Har bir akkord blokiga moslab chastotani buramiz
+            if (step >= 4 && step < 8) freq *= 1.2;  
+            if (step >= 8 && step < 12) freq *= 1.5;
+            if (step >= 12) freq *= 0.9;
+
+            osc.frequency.setValueAtTime(freq, time);
             osc.connect(gain); gain.connect(mainGain);
-            gain.gain.setValueAtTime(0.2, time);
-            gain.gain.exponentialRampToValueAtTime(0.01, time + 0.15);
-            osc.start(time); osc.stop(time + 0.15);
+            gain.gain.setValueAtTime(0.18, time);
+            gain.gain.exponentialRampToValueAtTime(0.01, time + 0.2);
+            osc.start(time); osc.stop(time + 0.2);
+        }
+
+        function playMyVoice(time) {
+            if (myVoiceBuffer) {
+                const source = audioCtx.createBufferSource();
+                source.buffer = myVoiceBuffer;
+                source.connect(mainGain);
+                source.start(time);
+            }
         }
 
         function playInstrument(row, time, step) {
@@ -598,6 +667,7 @@ Sizdan iltimos, menga [XOHLAGAN JANRINGIZNI YOZING, masalan: chiroyli sokin lofi
             if (row === 3) playTom(time);
             if (row === 4) playBass(time, step);
             if (row === 5) playSynth(time, step);
+            if (row === 6) playMyVoice(time); 
         }
 
         // --- GRID GENERATION ---
@@ -605,7 +675,7 @@ Sizdan iltimos, menga [XOHLAGAN JANRINGIZNI YOZING, masalan: chiroyli sokin lofi
 
         function drawGrid() {
             gridContainer.innerHTML = '';
-            for (let r = 0; r < 6; r++) {
+            for (let r = 0; r < totalTracks; r++) {
                 const rowDiv = document.createElement('div');
                 rowDiv.className = 'matrix-row';
 
@@ -614,7 +684,7 @@ Sizdan iltimos, menga [XOHLAGAN JANRINGIZNI YOZING, masalan: chiroyli sokin lofi
                 titleDiv.innerText = trackNames[r];
                 rowDiv.appendChild(titleDiv);
 
-                for (let c = 0; c < 16; c++) {
+                for (let c = 0; c < totalSteps; c++) {
                     const pad = document.createElement('div');
                     pad.className = 'pad';
                     pad.dataset.row = r;
@@ -644,7 +714,7 @@ Sizdan iltimos, menga [XOHLAGAN JANRINGIZNI YOZING, masalan: chiroyli sokin lofi
         function playBeat() {
             const playheadTime = audioCtx.currentTime;
 
-            for (let r = 0; r < 6; r++) {
+            for (let r = 0; r < totalTracks; r++) {
                 if (gridState[r][currentStep]) {
                     playInstrument(r, playheadTime, currentStep);
                 }
@@ -699,9 +769,9 @@ Sizdan iltimos, menga [XOHLAGAN JANRINGIZNI YOZING, masalan: chiroyli sokin lofi
         // --- CODE SYSTEM ---
         function updateCode() {
             let parts = [bpm];
-            for (let r = 0; r < 6; r++) {
+            for (let r = 0; r < totalTracks; r++) {
                 let rStr = '';
-                for (let c = 0; c < 16; c++) {
+                for (let c = 0; c < totalSteps; c++) {
                     rStr += gridState[r][c] ? 'x' : '.';
                 }
                 parts.push(rStr);
@@ -712,18 +782,22 @@ Sizdan iltimos, menga [XOHLAGAN JANRINGIZNI YOZING, masalan: chiroyli sokin lofi
         function loadCode(code) {
             try {
                 const parts = code.trim().split('|');
-                if (parts.length < 7) {
-                    alert("Kod formati noto'g'ri!");
-                    return;
+                if (parts.length < 8) {
+                    if(parts.length === 7) {
+                        parts.push("................");
+                    } else {
+                        alert("Kod formati noto'g'ri!");
+                        return;
+                    }
                 }
 
                 bpm = parseInt(parts[0]);
                 document.getElementById('bpm').value = bpm;
                 document.getElementById('bpmVal').innerText = bpm;
 
-                for (let r = 0; r < 6; r++) {
+                for (let r = 0; r < totalTracks; r++) {
                     const rStr = parts[r + 1];
-                    for (let c = 0; c < 16; c++) {
+                    for (let c = 0; c < totalSteps; c++) {
                         gridState[r][c] = rStr[c] === 'x';
                     }
                 }
@@ -733,6 +807,48 @@ Sizdan iltimos, menga [XOHLAGAN JANRINGIZNI YOZING, masalan: chiroyli sokin lofi
                 alert("Kod yuklashda xatolik!");
             }
         }
+
+        // --- OVOZ YOZISH TIZIMI ---
+        const recordBtn = document.getElementById('recordBtn');
+
+        recordBtn.addEventListener('click', () => {
+            initAudio();
+            
+            if (isRecording) {
+                mediaRecorder.stop();
+                recordBtn.innerText = '🎙️ Ovoz Yozish';
+                recordBtn.classList.remove('recording');
+                isRecording = false;
+            } else {
+                navigator.mediaDevices.getUserMedia({ audio: true })
+                    .then(stream => {
+                        mediaRecorder = new MediaRecorder(stream);
+                        mediaRecorder.start();
+                        isRecording = true;
+                        
+                        recordBtn.innerText = '🛑 To\'xtatish';
+                        recordBtn.classList.add('recording');
+
+                        mediaRecorder.ondataavailable = e => {
+                            recordedChunks.push(e.data);
+                        };
+
+                        mediaRecorder.onstop = async () => {
+                            const blob = new Blob(recordedChunks, { type: 'audio/wav' });
+                            recordedChunks = []; 
+                            
+                            const arrayBuffer = await blob.arrayBuffer();
+                            audioCtx.decodeAudioData(arrayBuffer, buffer => {
+                                myVoiceBuffer = buffer;
+                                alert("Ovozingiz muvaffaqiyatli saqlandi! Endi 'MY VOICE' qatoriga belgi qo'yib tekshiring.");
+                            });
+                        };
+                    })
+                    .catch(err => {
+                        alert("Mikrofonga ruxsat berilmadi yoki xato: " + err);
+                    });
+            }
+        });
 
         // --- MODAL CONTROLS ---
         const modal = document.getElementById('guideModal');
@@ -792,7 +908,7 @@ Sizdan iltimos, menga [XOHLAGAN JANRINGIZNI YOZING, masalan: chiroyli sokin lofi
         });
 
         document.getElementById('clearBtn').addEventListener('click', () => {
-            gridState = Array(6).fill(null).map(() => Array(totalSteps).fill(false));
+            gridState = Array(totalTracks).fill(null).map(() => Array(totalSteps).fill(false));
             drawGrid();
             updateCode();
             if (isPlaying) playBtn.click();
@@ -800,8 +916,8 @@ Sizdan iltimos, menga [XOHLAGAN JANRINGIZNI YOZING, masalan: chiroyli sokin lofi
 
         document.getElementById('randomBtn').addEventListener('click', () => {
             initAudio();
-            for (let r = 0; r < 6; r++) {
-                for (let c = 0; c < 16; c++) {
+            for (let r = 0; r < totalTracks; r++) {
+                for (let c = 0; c < totalSteps; c++) {
                     gridState[r][c] = Math.random() < 0.25;
                 }
             }
